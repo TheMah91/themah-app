@@ -232,7 +232,18 @@ installButton.addEventListener('click',async()=>{
  else{alert('To install Themah: open the browser menu and choose “Install app” or “Install this site as an app”. On supported browsers, use the install icon in the address bar.');}
 });
 
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator){
+ const hadController=!!navigator.serviceWorker.controller;
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(hadController&&!refreshing){refreshing=true;window.location.reload();}
+ });
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+   .then(registration=>registration.update())
+   .catch(()=>{});
+ });
+}
 })();
 </script>
 </body></html>
