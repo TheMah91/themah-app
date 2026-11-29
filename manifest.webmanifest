@@ -1,9 +1,25 @@
 {
-  "name": "Themah Cashbook",
+  "name": "Themah – Smart Cashbook",
   "short_name": "Themah",
+  "description": "A smart, secure cashbook for income, expenses, suppliers and reports.",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f3",
-  "theme_color": "#10251d",
-  "description": "A simple shared cashbook"
+  "orientation": "any",
+  "background_color": "#f7f5ff",
+  "theme_color": "#f7f5ff",
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./themah-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
