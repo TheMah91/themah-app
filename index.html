@@ -1,14 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251d">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2efff">
 <meta name="description" content="Themah multi-cashbook and gold register"><link rel="manifest" href="./manifest.webmanifest"><title>Themah</title>
 <style>
 :root{font-family:Inter,system-ui,Segoe UI,sans-serif;color:#17231d;background:#f3f6f2}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#10251d;color:#fff;padding:17px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:850}.brand b{color:#b8d8a8}main{max-width:1180px;margin:26px auto;padding:0 18px}.panel{background:#fff;border:1px solid #e2e9e2;border-radius:15px;padding:20px;box-shadow:0 8px 25px #19302008}.auth{max-width:420px;margin:8vh auto}.hidden{display:none!important}.muted{color:#718075}.row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.stack{display:grid;gap:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0}.metric{background:#f5f8f4;border-radius:12px;padding:16px}.metric small{color:#718075}.metric strong{display:block;font-size:24px;margin-top:7px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid #dce6dc;background:#fff;color:#31533d;border-radius:9px;padding:10px 14px;font-weight:650}.tab.active{background:#1d563d;color:#fff;border-color:#1d563d}label{display:block;font-size:13px;font-weight:650;color:#526157;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8e0d9;border-radius:9px;background:#fff;color:#17231d}button.primary{background:#1d563d;color:#fff;border:0;border-radius:9px;padding:11px 15px;font-weight:700}button.secondary{background:#eef4ef;color:#244b35;border:1px solid #dce8de;border-radius:9px;padding:10px 13px;font-weight:650}.full{width:100%}h1{font-size:26px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #edf0ed;font-size:13px}th{color:#748176}.income{color:#16804a}.expense{color:#b84239}.message{font-size:13px;min-height:18px}.badge{font-size:11px;padding:4px 7px;border-radius:20px;background:#eef4ef;color:#31533d}.notice{background:#fff8e7;color:#775a20;border-radius:9px;padding:11px;font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.small{font-size:12px}@media(max-width:760px){main{margin:17px auto}.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.metric strong{font-size:21px}.top{padding:15px 18px}.formgrid{grid-template-columns:1fr}}
+
+/* Themah refreshed professional lavender-blue theme */
+:root{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;color:#211b43;background:#f5f3fc}
+body{background:linear-gradient(135deg,#f8f6ff 0%,#f0efff 55%,#f5f8ff 100%)}
+.top{background:rgba(255,255,255,.94);color:#24165e;border-bottom:1px solid #e6e0fb;box-shadow:0 3px 18px #38218a0b;padding:13px max(20px,calc((100% - 1180px)/2))}
+.brand{font-size:25px;letter-spacing:-.8px;color:#321879;font-weight:850}.brand b{color:#4789f5}
+main{max-width:1180px;margin:22px auto}
+.panel{border:1px solid #e8e2fb;border-radius:16px;box-shadow:0 8px 26px #3020780b;background:rgba(255,255,255,.96)}
+.metric{background:linear-gradient(145deg,#fff,#f5f2ff);border:1px solid #ebe5ff;border-radius:15px}
+.metric small{color:#77708e}.metric strong{color:#271d58}.metric strong.income{color:#15965d}.metric strong.expense{color:#df4569}
+.tab{border-color:#e2dcf7;background:#fff;color:#49318e;border-radius:10px}.tab.active{background:linear-gradient(120deg,#6741cb,#4389ed);border-color:transparent;color:white;box-shadow:0 4px 12px #6946c52b}
+button.primary{background:linear-gradient(120deg,#6741cb,#4389ed);border-radius:10px;box-shadow:0 4px 12px #6741cb20}
+button.secondary{background:#f4f1ff;color:#49318e;border-color:#e5defb;border-radius:10px}
+input,select,textarea{border-color:#e1dcf0;border-radius:10px;background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid #b6a4f4;outline-offset:1px}
+label{color:#625a7b}h1,h2{color:#251b52}
+.badge{background:#f0ebff;color:#5635a5}
+.notice{background:#fff8e9;color:#806026;border:1px solid #f4e9c8}
+.welcome-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;margin:0 0 15px;background:linear-gradient(105deg,#fff 0%,#f2efff 60%,#edf4ff 100%);border:1px solid #e8e1fb;border-radius:16px}
+.welcome-copy h2{margin:0 0 3px;font-size:18px;color:#2e2168}.welcome-copy p{margin:0;color:#77708e;font-size:13px}
+.welcome-photo{width:54px;height:72px;object-fit:cover;object-position:center 28%;border-radius:11px;border:2px solid #fff;box-shadow:0 3px 12px #30207820;flex:none}
+#bookTitle{font-size:24px}
+@media(max-width:760px){.top{padding:13px 18px}.welcome-strip{padding:10px 12px}.welcome-photo{width:44px;height:60px}.grid{grid-template-columns:1fr 1fr}.metric strong{font-size:19px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.welcome-copy h2{font-size:16px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">themah<b>.</b></div><div class="row"><small id="userLabel"></small><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<header class="top"><div class="brand">Themah<span style="color:#4789f5">.</span><span style="display:block;font-size:10px;letter-spacing:1.2px;font-weight:650;color:#81799c;margin-top:-3px">SMART CASHBOOK</span></div><div class="row"><small id="userLabel"></small><button id="logout" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="authPanel" class="panel auth"><h1>Welcome to Themah</h1><p class="muted">Sign in to your cashbooks.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary full" style="margin-top:16px">Sign in</button></form><p id="authMessage" class="message muted"></p><p class="muted small">Accounts are invitation-only. Ask a cashbook owner to share a book with your email.</p></section>
 <section id="appPanel" class="hidden">
