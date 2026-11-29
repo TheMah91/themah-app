@@ -1,157 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10251d">
-  <meta name="description" content="Themah — a simple shared cashbook.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="data:,">
-  <title>Themah Cashbook</title>
-  <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17231d;background:#f4f6f3;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}
-    .top{background:#10251d;color:white;padding:20px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between}
-    .brand{font-weight:800;font-size:22px;letter-spacing:.3px}.brand span{color:#b8d8a8}.top small{color:#c8d6cd}
-    main{max-width:1100px;margin:32px auto;padding:0 20px}.panel{background:white;border:1px solid #e3e9e3;border-radius:16px;padding:22px;box-shadow:0 8px 30px #1b35200b}
-    .auth{max-width:430px;margin:8vh auto}.muted{color:#6c7a70}.hidden{display:none!important}
-    label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px;color:#526157}
-    input,select{width:100%;padding:12px 13px;border:1px solid #d8e0d9;border-radius:9px;background:#fff;color:#17231d}
-    button.primary{background:#1d563d;color:#fff;border:0;border-radius:9px;padding:12px 17px;font-weight:700}
-    button.secondary{background:#eef4ef;color:#244b35;border:1px solid #dce8de;border-radius:9px;padding:10px 14px;font-weight:650}
-    button.danger{background:#fff0ee;color:#9a332a;border:1px solid #f2d8d4;border-radius:9px;padding:9px 12px}
-    .row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
-    .metric{padding:18px;border-radius:13px;background:#f6f8f5}.metric small{color:#66766b}.metric strong{display:block;font-size:25px;margin-top:8px}
-    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.stack{display:grid;gap:12px}
-    h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 16px}.tablewrap{overflow:auto}
-    table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0ed;font-size:14px}th{color:#718075;font-weight:650}
-    .income{color:#18804c}.expense{color:#bb473d}.notice{padding:12px;border-radius:9px;background:#fff8e8;color:#775b20;font-size:13px}
-    .status{font-size:13px;color:#c8d6cd}.full{width:100%}
-    @media(max-width:760px){main{margin:20px auto}.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{padding:16px 20px}.metric strong{font-size:22px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251d">
+<meta name="description" content="Themah multi-cashbook and gold register"><link rel="manifest" href="./manifest.webmanifest"><title>Themah</title>
+<style>
+:root{font-family:Inter,system-ui,Segoe UI,sans-serif;color:#17231d;background:#f3f6f2}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#10251d;color:#fff;padding:17px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:850}.brand b{color:#b8d8a8}main{max-width:1180px;margin:26px auto;padding:0 18px}.panel{background:#fff;border:1px solid #e2e9e2;border-radius:15px;padding:20px;box-shadow:0 8px 25px #19302008}.auth{max-width:420px;margin:8vh auto}.hidden{display:none!important}.muted{color:#718075}.row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.stack{display:grid;gap:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0}.metric{background:#f5f8f4;border-radius:12px;padding:16px}.metric small{color:#718075}.metric strong{display:block;font-size:24px;margin-top:7px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid #dce6dc;background:#fff;color:#31533d;border-radius:9px;padding:10px 14px;font-weight:650}.tab.active{background:#1d563d;color:#fff;border-color:#1d563d}label{display:block;font-size:13px;font-weight:650;color:#526157;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8e0d9;border-radius:9px;background:#fff;color:#17231d}button.primary{background:#1d563d;color:#fff;border:0;border-radius:9px;padding:11px 15px;font-weight:700}button.secondary{background:#eef4ef;color:#244b35;border:1px solid #dce8de;border-radius:9px;padding:10px 13px;font-weight:650}.full{width:100%}h1{font-size:26px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #edf0ed;font-size:13px}th{color:#748176}.income{color:#16804a}.expense{color:#b84239}.message{font-size:13px;min-height:18px}.badge{font-size:11px;padding:4px 7px;border-radius:20px;background:#eef4ef;color:#31533d}.notice{background:#fff8e7;color:#775a20;border-radius:9px;padding:11px;font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.small{font-size:12px}@media(max-width:760px){main{margin:17px auto}.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.metric strong{font-size:21px}.top{padding:15px 18px}.formgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header class="top"><div class="brand">themah<span>.</span></div><div class="row"><small id="userLabel"></small><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<header class="top"><div class="brand">themah<b>.</b></div><div class="row"><small id="userLabel"></small><button id="logout" class="secondary hidden">Sign out</button></div></header>
 <main>
-  <section id="authPanel" class="panel auth">
-    <h1>Welcome back</h1><p class="muted">Sign in to your Themah cashbook.</p>
-    <form id="loginForm">
-      <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
-      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-      <button class="primary full" style="margin-top:18px" type="submit">Sign in</button>
-    </form>
-    <p id="authMessage" class="muted" role="status"></p>
-    <p class="muted" style="font-size:12px">Access is currently restricted to invited accounts. Contact your workspace owner if you need access.</p>
-  </section>
-
-  <section id="appPanel" class="hidden">
-    <div class="row between" style="flex-wrap:wrap"><div><h1 id="workspaceName">Your cashbook</h1><p class="muted" id="workspaceMeta">Loading workspace…</p></div>
-      <select id="cashbookSelect" style="max-width:240px"></select>
-    </div>
-    <div class="grid">
-      <div class="metric"><small>Current balance</small><strong id="balance">EGP 0.00</strong></div>
-      <div class="metric"><small>Total income</small><strong id="incomeTotal" class="income">EGP 0.00</strong></div>
-      <div class="metric"><small>Total expenses</small><strong id="expenseTotal" class="expense">EGP 0.00</strong></div>
-    </div>
-    <div class="layout">
-      <section class="panel">
-        <h2>Add a transaction</h2>
-        <form id="transactionForm" class="stack">
-          <div class="row">
-            <div style="flex:1"><label for="type">Type</label><select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-            <div style="flex:1"><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
-          </div>
-          <div class="row">
-            <div style="flex:1"><label for="date">Date</label><input id="date" type="date" required></div>
-            <div style="flex:1"><label for="category">Category</label><input id="category" maxlength="80" placeholder="e.g. Sales, Food"></div>
-          </div>
-          <div><label for="description">Description</label><input id="description" maxlength="250" placeholder="Optional details"></div>
-          <button class="primary" type="submit">Save transaction</button>
-          <p id="formMessage" class="muted" role="status"></p>
-        </form>
-      </section>
-      <section class="panel">
-        <div class="row between"><h2>Recent transactions</h2><button id="refresh" class="secondary">Refresh</button></div>
-        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Details</th><th>Amount</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="3" class="muted">No transactions yet.</td></tr></tbody></table></div>
-      </section>
-    </div>
-  </section>
-  <p id="globalMessage" class="muted" role="status"></p>
+<section id="authPanel" class="panel auth"><h1>Welcome to Themah</h1><p class="muted">Sign in to your cashbooks.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary full" style="margin-top:16px">Sign in</button></form><p id="authMessage" class="message muted"></p><p class="muted small">Accounts are invitation-only. Ask a cashbook owner to share a book with your email.</p></section>
+<section id="appPanel" class="hidden">
+<div class="row between" style="flex-wrap:wrap"><div><h1 id="bookTitle">My cashbooks</h1><p id="bookMeta" class="muted">Choose a cashbook to get started.</p></div><div class="row" style="min-width:min(100%,280px)"><select id="bookSelect"></select><button id="newBookBtn" class="primary">+ New book</button></div></div>
+<div class="grid"><div class="metric"><small>Balance</small><strong id="balance">EGP 0.00</strong></div><div class="metric"><small>Income</small><strong id="incomeTotal" class="income">EGP 0.00</strong></div><div class="metric"><small>Expenses</small><strong id="expenseTotal" class="expense">EGP 0.00</strong></div></div>
+<div class="tabs"><button class="tab active" data-tab="transactions">Transactions</button><button class="tab" data-tab="gold">Gold register</button><button class="tab" data-tab="sharing">Share & members</button></div>
+<section id="tab-transactions" class="tabcontent">
+<div class="layout">
+<div class="panel"><h2>Add transaction</h2><form id="txForm" class="stack">
+<div class="formgrid"><div><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div><div><label>Amount (EGP)</label><input id="txAmount" type="number" min=".01" step=".01" required></div><div><label>Date</label><input id="txDate" type="date" required></div><div><label>Category</label><input id="txCategory" maxlength="80" placeholder="e.g. Salary, Groceries"></div></div>
+<label>Description</label><input id="txDescription" maxlength="250" placeholder="Optional details"><label>Attach invoice / bill (PDF or image, max 10 MB)</label><input id="txFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button class="primary">Save transaction</button><p id="txMessage" class="message muted"></p></form></div>
+<div class="panel"><div class="row between"><h2>Recent transactions</h2><button id="refreshTx" class="secondary">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Details / invoice</th><th>Amount</th></tr></thead><tbody id="txRows"></tbody></table></div></div>
+</div></section>
+<section id="tab-gold" class="tabcontent hidden"><div class="layout">
+<div class="panel"><h2>Add gold movement</h2><form id="goldForm" class="stack"><div class="formgrid"><div><label>Movement</label><select id="goldMovement"><option value="opening">Opening balance</option><option value="purchase">Purchase</option><option value="sale">Sale</option><option value="adjustment">Adjustment</option></select></div><div><label>Gold type</label><select id="goldType"><option>24K</option><option>22K</option><option selected>21K</option><option>18K</option><option>14K</option><option>other</option></select></div><div><label>Date</label><input id="goldDate" type="date" required></div><div><label>Weight (grams)</label><input id="goldWeight" type="number" min=".001" step=".001" required></div><div><label>Quantity</label><input id="goldQty" type="number" min=".001" step=".001" value="1" required></div><div><label>Price / gram (EGP)</label><input id="goldPrice" type="number" min="0" step=".01"></div></div><label>Item description</label><input id="goldDesc" required placeholder="e.g. 21K chain, 10g"><label>Notes</label><textarea id="goldNotes" rows="2"></textarea><button class="primary">Save gold movement</button><p id="goldMessage" class="message muted"></p></form></div>
+<div class="panel"><h2>Gold register</h2><div class="tablewrap"><table><thead><tr><th>Date / item</th><th>Type</th><th>Weight</th><th>Value</th></tr></thead><tbody id="goldRows"></tbody></table></div><p id="goldSummary" class="muted small"></p></div>
+</div></section>
+<section id="tab-sharing" class="tabcontent hidden"><div class="layout">
+<div class="panel"><h2>Share this cashbook</h2><p class="muted small">Invite any Gmail or other email address. The recipient gets access to this book only.</p><form id="shareForm" class="stack"><label>Email address</label><input id="shareEmail" type="email" placeholder="person@gmail.com" required><label>Permission</label><select id="shareRole"><option value="viewer">Viewer — can view only</option><option value="editor">Editor — can add and edit records</option><option value="admin">Admin — can manage this book and members</option></select><button class="primary">Send invitation</button><p id="shareMessage" class="message muted"></p></form></div>
+<div class="panel"><h2>Book access</h2><div id="memberList" class="stack muted small">Loading members…</div><p class="notice">Owners and admins can invite people. Editors can add records. Viewers can only read records and attachments.</p></div>
+</div></section>
+<p id="globalMessage" class="message muted"></p>
+</section>
+<section id="newBookPanel" class="panel hidden" style="max-width:500px;margin:20px auto"><div class="row between"><h2>Create a cashbook</h2><button id="cancelBook" class="secondary">Close</button></div><form id="newBookForm" class="stack"><label>Cashbook name</label><input id="newBookName" required placeholder="e.g. Family, Shop, Travel, Business"><div class="formgrid"><div><label>Currency</label><select id="newBookCurrency"><option value="EGP">EGP — Egyptian Pound</option><option value="USD">USD — US Dollar</option><option value="SAR">SAR — Saudi Riyal</option><option value="AED">AED — UAE Dirham</option></select></div><div><label>Opening balance</label><input id="newBookOpening" type="number" step=".01" value="0"></div></div><button class="primary">Create cashbook</button><p id="newBookMessage" class="message muted"></p></form></section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const cfg = window.THEMAH_CONFIG || {};
-  const money = (n, c='EGP') => new Intl.NumberFormat('en-EG',{style:'currency',currency:c,minimumFractionDigits:2}).format(Number(n||0));
-  let client, user, workspace, cashbooks=[], activeCashbook, transactions=[];
-  const msg = (id, text, bad=false) => { $(id).textContent=text; $(id).style.color=bad?'#b33b32':''; };
-  const today = new Date().toLocaleDateString('en-CA');
-  $('date').value=today;
-
-  function showAuth(){ $('authPanel').classList.remove('hidden'); $('appPanel').classList.add('hidden'); $('logout').classList.add('hidden'); $('userLabel').textContent=''; }
-  function showApp(){ $('authPanel').classList.add('hidden'); $('appPanel').classList.remove('hidden'); $('logout').classList.remove('hidden'); $('userLabel').textContent=user.email||''; }
-
-  async function loadWorkspace(){
-    msg('globalMessage','');
-    const {data:members,error}=await client.from('workspace_members').select('role, workspace:workspaces(id,name,kind,currency)').eq('user_id',user.id);
-    if(error) throw error;
-    if(!members?.length) throw new Error('Your account is not linked to a workspace yet. Ask the owner to add you.');
-    workspace=members[0].workspace;
-    $('workspaceName').textContent=workspace.name;
-    $('workspaceMeta').textContent=(workspace.kind==='personal'?'Personal workspace':'Shared workspace')+' · Role: '+members[0].role;
-    const {data:books,error:bookError}=await client.from('cashbooks').select('id,name,currency,opening_balance').eq('workspace_id',workspace.id).eq('is_active',true).order('created_at');
-    if(bookError) throw bookError;
-    cashbooks=books||[];
-    if(!cashbooks.length) throw new Error('No active cashbook exists in this workspace.');
-    $('cashbookSelect').innerHTML=cashbooks.map(b=>'<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('');
-    activeCashbook=cashbooks[0];
-    await loadTransactions();
-  }
-  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  async function loadTransactions(){
-    const {data,error}=await client.from('transactions').select('id,transaction_type,amount,transaction_date,category,description').eq('cashbook_id',activeCashbook.id).order('transaction_date',{ascending:false}).order('created_at',{ascending:false}).limit(100);
-    if(error) throw error;
-    transactions=data||[];
-    const {data:all,error:allError}=await client.from('transactions').select('transaction_type,amount').eq('cashbook_id',activeCashbook.id);
-    if(allError) throw allError;
-    const totals=(all||[]).reduce((a,t)=>{const n=Number(t.amount);if(t.transaction_type==='income')a.income+=n;else a.expense+=n;return a;},{income:0,expense:0});
-    const opening=Number(activeCashbook.opening_balance||0);
-    $('incomeTotal').textContent=money(totals.income,activeCashbook.currency);
-    $('expenseTotal').textContent=money(totals.expense,activeCashbook.currency);
-    $('balance').textContent=money(opening+totals.income-totals.expense,activeCashbook.currency);
-    $('transactionsBody').innerHTML=transactions.length?transactions.map(t=>'<tr><td>'+escapeHtml(t.transaction_date)+'</td><td><strong>'+escapeHtml(t.category||t.transaction_type)+'</strong><br><span class="muted">'+escapeHtml(t.description||'')+'</span></td><td class="'+(t.transaction_type==='income'?'income':'expense')+'">'+(t.transaction_type==='income'?'+':'−')+money(t.amount,activeCashbook.currency)+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">No transactions yet.</td></tr>';
-  }
-  $('loginForm').addEventListener('submit',async e=>{
-    e.preventDefault();msg('authMessage','Signing in…');
-    const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-    if(error){msg('authMessage',error.message,true);return;}
-    user=data.user; showApp();
-    try{await loadWorkspace();}catch(err){msg('globalMessage',err.message,true);}
-  });
-  $('logout').addEventListener('click',async()=>{await client.auth.signOut();user=null;showAuth();});
-  $('cashbookSelect').addEventListener('change',async()=>{activeCashbook=cashbooks.find(b=>b.id===$('cashbookSelect').value);try{await loadTransactions();}catch(e){msg('globalMessage',e.message,true);}});
-  $('refresh').addEventListener('click',async()=>{try{await loadTransactions();msg('globalMessage','Updated.');}catch(e){msg('globalMessage',e.message,true);}});
-  $('transactionForm').addEventListener('submit',async e=>{
-    e.preventDefault();msg('formMessage','Saving…');
-    if(!activeCashbook){msg('formMessage','No cashbook selected.',true);return;}
-    const payload={workspace_id:workspace.id,cashbook_id:activeCashbook.id,transaction_type:$('type').value,amount:Number($('amount').value),transaction_date:$('date').value,category:$('category').value.trim()||null,description:$('description').value.trim()||null,created_by:user.id};
-    const {error}=await client.from('transactions').insert(payload);
-    if(error){msg('formMessage',error.message,true);return;}
-    $('transactionForm').reset();$('date').value=today;msg('formMessage','Transaction saved.');await loadTransactions();
-  });
-  async function start(){
-    if(!cfg.url||!cfg.anonKey){msg('authMessage','App configuration is missing. Please check config.js.',true);return;}
-    if(!window.supabase){msg('authMessage','Could not load the Supabase client. Check your internet connection.',true);return;}
-    client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    const {data:{session}}=await client.auth.getSession();
-    if(session){user=session.user;showApp();try{await loadWorkspace();}catch(e){msg('globalMessage',e.message,true);}}
-    client.auth.onAuthStateChange((_event,session)=>{if(!session){user=null;showAuth();}});
-  }
-  start().catch(e=>msg('authMessage',e.message,true));
-  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(()=> {
+const $=id=>document.getElementById(id),cfg=window.THEMAH_CONFIG||{};let db,user,books=[],book,workspaceId;
+const today=new Date().toLocaleDateString('en-CA');$('txDate').value=today;$('goldDate').value=today;
+const say=(id,s,bad=false)=>{$(id).textContent=s;$(id).style.color=bad?'#b33b32':''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(n,c)=>new Intl.NumberFormat('en-EG',{style:'currency',currency:c||'EGP'}).format(Number(n||0));
+function authView(){ $('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');$('newBookPanel').classList.add('hidden');$('logout').classList.add('hidden');}
+function appView(){ $('authPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('logout').classList.remove('hidden');$('userLabel').textContent=user.email||'';}
+function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.tabcontent').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+tab));if(tab==='gold')loadGold();if(tab==='sharing')loadMembers();}
+async function loadBooks(keepId){
+ const {data,error}=await db.from('cashbook_members').select('role,cashbook:cashbooks(id,name,currency,opening_balance,workspace_id,created_by)').eq('user_id',user.id);
+ if(error)throw error;
+ books=(data||[]).map(x=>({...x.cashbook,role:x.role})).filter(Boolean);
+ if(!books.length){$('bookTitle').textContent='No cashbooks shared with you';$('bookMeta').textContent='Ask someone to share a cashbook or create a workspace cashbook.';throw new Error('No cashbook access was found for this account.');}
+ book=books.find(b=>b.id===keepId)||books[0];workspaceId=book.workspace_id;
+ $('bookSelect').innerHTML=books.map(b=>'<option value="'+b.id+'">'+esc(b.name)+'</option>').join('');$('bookSelect').value=book.id;
+ $('bookTitle').textContent=book.name;$('bookMeta').textContent=book.currency+' · Your role: '+book.role+' · '+books.length+' book(s)';
+ await loadTransactions();
+}
+async function loadTransactions(){
+ const {data:tx,error}=await db.from('transactions').select('id,transaction_type,amount,transaction_date,category,description').eq('cashbook_id',book.id).order('transaction_date',{ascending:false}).order('created_at',{ascending:false}).limit(100);if(error)throw error;
+ const {data:all,error:e2}=await db.from('transactions').select('transaction_type,amount').eq('cashbook_id',book.id);if(e2)throw e2;
+ const sum=(all||[]).reduce((a,t)=>{a[t.transaction_type]+=Number(t.amount);return a;},{income:0,expense:0});
+ $('incomeTotal').textContent=money(sum.income,book.currency);$('expenseTotal').textContent=money(sum.expense,book.currency);$('balance').textContent=money(Number(book.opening_balance||0)+sum.income-sum.expense,book.currency);
+ const {data:att}=await db.from('transaction_attachments').select('transaction_id,file_name,storage_path').eq('cashbook_id',book.id);
+ const atts=att||[];
+ $('txRows').innerHTML=(tx||[]).length?(tx||[]).map(t=>{const files=atts.filter(a=>a.transaction_id===t.id);return '<tr><td>'+esc(t.transaction_date)+'</td><td><b>'+esc(t.category||t.transaction_type)+'</b><br><span class="muted">'+esc(t.description||'')+'</span><br>'+files.map(a=>'<a href="#" class="doclink" data-path="'+esc(a.storage_path)+'">'+esc(a.file_name)+'</a>').join(' · ')+'</td><td class="'+(t.transaction_type==='income'?'income':'expense')+'">'+(t.transaction_type==='income'?'+':'−')+money(t.amount,book.currency)+'</td></tr>';}).join(''):'<tr><td colspan="3" class="muted">No transactions in this cashbook yet.</td></tr>';
+ document.querySelectorAll('.doclink').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();const {data,error}=await db.storage.from('cashbook-documents').createSignedUrl(a.dataset.path,90);if(error){say('globalMessage',error.message,true);return;}window.open(data.signedUrl,'_blank','noopener');}));
+}
+async function loadGold(){
+ const {data,error}=await db.from('gold_items').select('*').eq('cashbook_id',book.id).order('item_date',{ascending:false});if(error){say('globalMessage',error.message,true);return;}
+ let grams=0;const rows=data||[];rows.forEach(x=>{if(x.movement_type==='sale')grams-=Number(x.weight_grams)*Number(x.quantity);else grams+=Number(x.weight_grams)*Number(x.quantity);});
+ $('goldRows').innerHTML=rows.length?rows.map(x=>'<tr><td>'+esc(x.item_date)+'<br><b>'+esc(x.description)+'</b></td><td>'+esc(x.gold_type)+'<br><span class="muted">'+esc(x.movement_type)+'</span></td><td>'+Number(x.weight_grams*x.quantity).toFixed(3)+' g</td><td>'+ (x.total_value==null?'—':money(x.total_value,book.currency))+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No gold records yet.</td></tr>';
+ $('goldSummary').textContent='Net recorded gold weight: '+grams.toFixed(3)+' g (purchases/opening less sales).';
+}
+async function loadMembers(){
+ const {data,error}=await db.from('cashbook_members').select('user_id,role').eq('cashbook_id',book.id);if(error){say('memberList',error.message,true);return;}
+ $('memberList').innerHTML=(data||[]).map(m=>'<div class="row between"><span>'+esc(m.user_id.slice(0,8))+'…</span><span class="badge">'+esc(m.role)+'</span></div>').join('')||'No members listed.';
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();say('authMessage','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('authMessage',error.message,true);return;}user=data.user;appView();try{await loadBooks();}catch(x){say('globalMessage',x.message,true);}});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();user=null;authView();});
+$('bookSelect').addEventListener('change',async()=>{try{await loadBooks($('bookSelect').value);setTab('transactions');}catch(e){say('globalMessage',e.message,true);}});
+$('newBookBtn').addEventListener('click',()=>{$('appPanel').classList.add('hidden');$('newBookPanel').classList.remove('hidden');});
+$('cancelBook').addEventListener('click',()=>{$('newBookPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');});
+$('newBookForm').addEventListener('submit',async e=>{e.preventDefault();say('newBookMessage','Creating…');const {data,error}=await db.from('cashbooks').insert({workspace_id:workspaceId,name:$('newBookName').value.trim(),currency:$('newBookCurrency').value,opening_balance:Number($('newBookOpening').value||0),created_by:user.id}).select('id').single();if(error){say('newBookMessage',error.message,true);return;}$('newBookForm').reset();$('newBookPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');await loadBooks(data.id);});
+$('txForm').addEventListener('submit',async e=>{e.preventDefault();say('txMessage','Saving…');const payload={workspace_id:book.workspace_id,cashbook_id:book.id,transaction_type:$('txType').value,amount:Number($('txAmount').value),transaction_date:$('txDate').value,category:$('txCategory').value.trim()||null,description:$('txDescription').value.trim()||null,created_by:user.id};const {data,error}=await db.from('transactions').insert(payload).select('id').single();if(error){say('txMessage',error.message,true);return;}
+ const file=$('txFile').files[0];if(file){if(file.size>10485760){say('txMessage','Transaction saved, but file exceeds 10 MB. Please attach a smaller file.',true);}else{const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=book.id+'/'+data.id+'/'+crypto.randomUUID()+'-'+safe;const up=await db.storage.from('cashbook-documents').upload(path,file,{contentType:file.type,upsert:false});if(up.error){say('txMessage','Saved transaction; attachment failed: '+up.error.message,true);}else{const meta=await db.from('transaction_attachments').insert({cashbook_id:book.id,transaction_id:data.id,file_name:file.name,storage_path:path,mime_type:file.type,file_size:file.size,uploaded_by:user.id});if(meta.error)say('txMessage','Saved transaction; attachment record failed: '+meta.error.message,true);}}}
+ $('txForm').reset();$('txDate').value=today;await loadTransactions();if(!file)say('txMessage','Transaction saved.');
+});
+$('refreshTx').addEventListener('click',()=>loadTransactions().catch(e=>say('globalMessage',e.message,true)));
+$('goldForm').addEventListener('submit',async e=>{e.preventDefault();say('goldMessage','Saving…');const weight=Number($('goldWeight').value),qty=Number($('goldQty').value),price=$('goldPrice').value===''?null:Number($('goldPrice').value);const payload={cashbook_id:book.id,item_date:$('goldDate').value,movement_type:$('goldMovement').value,description:$('goldDesc').value.trim(),gold_type:$('goldType').value,weight_grams:weight,quantity:qty,unit_price_per_gram:price,total_value:price===null?null:weight*qty*price,notes:$('goldNotes').value.trim()||null,created_by:user.id};const {error}=await db.from('gold_items').insert(payload);if(error){say('goldMessage',error.message,true);return;}$('goldForm').reset();$('goldDate').value=today;$('goldQty').value=1;say('goldMessage','Gold movement saved.');await loadGold();});
+$('shareForm').addEventListener('submit',async e=>{e.preventDefault();say('shareMessage','Sending invitation…');const {data,error}=await db.functions.invoke('cashbook-invite',{body:{cashbook_id:book.id,email:$('shareEmail').value.trim(),role:$('shareRole').value}});if(error){say('shareMessage',error.message,true);return;}if(data?.error){say('shareMessage',data.error,true);return;}say('shareMessage',data.message||'Invitation sent.');$('shareForm').reset();await loadMembers();});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+async function start(){if(!cfg.url||!cfg.anonKey){say('authMessage','Missing Supabase configuration.',true);return;}if(!window.supabase){say('authMessage','Supabase client could not load. Check your connection.',true);return;}db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await db.auth.getSession();if(session){user=session.user;appView();try{await loadBooks();}catch(e){say('globalMessage',e.message,true);}}db.auth.onAuthStateChange((_event,s)=>{if(!s){user=null;authView();}});}
+start().catch(e=>say('authMessage',e.message,true));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
-</body>
-</html>
+</body></html>
