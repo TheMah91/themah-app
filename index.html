@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <meta name="description" content="Themah — a simple shared cashbook.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:,">
+  <title>Themah Cashbook</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17231d;background:#f4f6f3;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}
+    .top{background:#10251d;color:white;padding:20px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:22px;letter-spacing:.3px}.brand span{color:#b8d8a8}.top small{color:#c8d6cd}
+    main{max-width:1100px;margin:32px auto;padding:0 20px}.panel{background:white;border:1px solid #e3e9e3;border-radius:16px;padding:22px;box-shadow:0 8px 30px #1b35200b}
+    .auth{max-width:430px;margin:8vh auto}.muted{color:#6c7a70}.hidden{display:none!important}
+    label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px;color:#526157}
+    input,select{width:100%;padding:12px 13px;border:1px solid #d8e0d9;border-radius:9px;background:#fff;color:#17231d}
+    button.primary{background:#1d563d;color:#fff;border:0;border-radius:9px;padding:12px 17px;font-weight:700}
+    button.secondary{background:#eef4ef;color:#244b35;border:1px solid #dce8de;border-radius:9px;padding:10px 14px;font-weight:650}
+    button.danger{background:#fff0ee;color:#9a332a;border:1px solid #f2d8d4;border-radius:9px;padding:9px 12px}
+    .row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .metric{padding:18px;border-radius:13px;background:#f6f8f5}.metric small{color:#66766b}.metric strong{display:block;font-size:25px;margin-top:8px}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.stack{display:grid;gap:12px}
+    h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 16px}.tablewrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0ed;font-size:14px}th{color:#718075;font-weight:650}
+    .income{color:#18804c}.expense{color:#bb473d}.notice{padding:12px;border-radius:9px;background:#fff8e8;color:#775b20;font-size:13px}
+    .status{font-size:13px;color:#c8d6cd}.full{width:100%}
+    @media(max-width:760px){main{margin:20px auto}.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{padding:16px 20px}.metric strong{font-size:22px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="brand">themah<span>.</span></div><div class="row"><small id="userLabel"></small><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<main>
+  <section id="authPanel" class="panel auth">
+    <h1>Welcome back</h1><p class="muted">Sign in to your Themah cashbook.</p>
+    <form id="loginForm">
+      <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary full" style="margin-top:18px" type="submit">Sign in</button>
+    </form>
+    <p id="authMessage" class="muted" role="status"></p>
+    <p class="muted" style="font-size:12px">Access is currently restricted to invited accounts. Contact your workspace owner if you need access.</p>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <div class="row between" style="flex-wrap:wrap"><div><h1 id="workspaceName">Your cashbook</h1><p class="muted" id="workspaceMeta">Loading workspace…</p></div>
+      <select id="cashbookSelect" style="max-width:240px"></select>
+    </div>
+    <div class="grid">
+      <div class="metric"><small>Current balance</small><strong id="balance">EGP 0.00</strong></div>
+      <div class="metric"><small>Total income</small><strong id="incomeTotal" class="income">EGP 0.00</strong></div>
+      <div class="metric"><small>Total expenses</small><strong id="expenseTotal" class="expense">EGP 0.00</strong></div>
+    </div>
+    <div class="layout">
+      <section class="panel">
+        <h2>Add a transaction</h2>
+        <form id="transactionForm" class="stack">
+          <div class="row">
+            <div style="flex:1"><label for="type">Type</label><select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+            <div style="flex:1"><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+          </div>
+          <div class="row">
+            <div style="flex:1"><label for="date">Date</label><input id="date" type="date" required></div>
+            <div style="flex:1"><label for="category">Category</label><input id="category" maxlength="80" placeholder="e.g. Sales, Food"></div>
+          </div>
+          <div><label for="description">Description</label><input id="description" maxlength="250" placeholder="Optional details"></div>
+          <button class="primary" type="submit">Save transaction</button>
+          <p id="formMessage" class="muted" role="status"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="row between"><h2>Recent transactions</h2><button id="refresh" class="secondary">Refresh</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Details</th><th>Amount</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="3" class="muted">No transactions yet.</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </section>
+  <p id="globalMessage" class="muted" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cfg = window.THEMAH_CONFIG || {};
+  const money = (n, c='EGP') => new Intl.NumberFormat('en-EG',{style:'currency',currency:c,minimumFractionDigits:2}).format(Number(n||0));
+  let client, user, workspace, cashbooks=[], activeCashbook, transactions=[];
+  const msg = (id, text, bad=false) => { $(id).textContent=text; $(id).style.color=bad?'#b33b32':''; };
+  const today = new Date().toLocaleDateString('en-CA');
+  $('date').value=today;
+
+  function showAuth(){ $('authPanel').classList.remove('hidden'); $('appPanel').classList.add('hidden'); $('logout').classList.add('hidden'); $('userLabel').textContent=''; }
+  function showApp(){ $('authPanel').classList.add('hidden'); $('appPanel').classList.remove('hidden'); $('logout').classList.remove('hidden'); $('userLabel').textContent=user.email||''; }
+
+  async function loadWorkspace(){
+    msg('globalMessage','');
+    const {data:members,error}=await client.from('workspace_members').select('role, workspace:workspaces(id,name,kind,currency)').eq('user_id',user.id);
+    if(error) throw error;
+    if(!members?.length) throw new Error('Your account is not linked to a workspace yet. Ask the owner to add you.');
+    workspace=members[0].workspace;
+    $('workspaceName').textContent=workspace.name;
+    $('workspaceMeta').textContent=(workspace.kind==='personal'?'Personal workspace':'Shared workspace')+' · Role: '+members[0].role;
+    const {data:books,error:bookError}=await client.from('cashbooks').select('id,name,currency,opening_balance').eq('workspace_id',workspace.id).eq('is_active',true).order('created_at');
+    if(bookError) throw bookError;
+    cashbooks=books||[];
+    if(!cashbooks.length) throw new Error('No active cashbook exists in this workspace.');
+    $('cashbookSelect').innerHTML=cashbooks.map(b=>'<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('');
+    activeCashbook=cashbooks[0];
+    await loadTransactions();
+  }
+  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  async function loadTransactions(){
+    const {data,error}=await client.from('transactions').select('id,transaction_type,amount,transaction_date,category,description').eq('cashbook_id',activeCashbook.id).order('transaction_date',{ascending:false}).order('created_at',{ascending:false}).limit(100);
+    if(error) throw error;
+    transactions=data||[];
+    const {data:all,error:allError}=await client.from('transactions').select('transaction_type,amount').eq('cashbook_id',activeCashbook.id);
+    if(allError) throw allError;
+    const totals=(all||[]).reduce((a,t)=>{const n=Number(t.amount);if(t.transaction_type==='income')a.income+=n;else a.expense+=n;return a;},{income:0,expense:0});
+    const opening=Number(activeCashbook.opening_balance||0);
+    $('incomeTotal').textContent=money(totals.income,activeCashbook.currency);
+    $('expenseTotal').textContent=money(totals.expense,activeCashbook.currency);
+    $('balance').textContent=money(opening+totals.income-totals.expense,activeCashbook.currency);
+    $('transactionsBody').innerHTML=transactions.length?transactions.map(t=>'<tr><td>'+escapeHtml(t.transaction_date)+'</td><td><strong>'+escapeHtml(t.category||t.transaction_type)+'</strong><br><span class="muted">'+escapeHtml(t.description||'')+'</span></td><td class="'+(t.transaction_type==='income'?'income':'expense')+'">'+(t.transaction_type==='income'?'+':'−')+money(t.amount,activeCashbook.currency)+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">No transactions yet.</td></tr>';
+  }
+  $('loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();msg('authMessage','Signing in…');
+    const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(error){msg('authMessage',error.message,true);return;}
+    user=data.user; showApp();
+    try{await loadWorkspace();}catch(err){msg('globalMessage',err.message,true);}
+  });
+  $('logout').addEventListener('click',async()=>{await client.auth.signOut();user=null;showAuth();});
+  $('cashbookSelect').addEventListener('change',async()=>{activeCashbook=cashbooks.find(b=>b.id===$('cashbookSelect').value);try{await loadTransactions();}catch(e){msg('globalMessage',e.message,true);}});
+  $('refresh').addEventListener('click',async()=>{try{await loadTransactions();msg('globalMessage','Updated.');}catch(e){msg('globalMessage',e.message,true);}});
+  $('transactionForm').addEventListener('submit',async e=>{
+    e.preventDefault();msg('formMessage','Saving…');
+    if(!activeCashbook){msg('formMessage','No cashbook selected.',true);return;}
+    const payload={workspace_id:workspace.id,cashbook_id:activeCashbook.id,transaction_type:$('type').value,amount:Number($('amount').value),transaction_date:$('date').value,category:$('category').value.trim()||null,description:$('description').value.trim()||null,created_by:user.id};
+    const {error}=await client.from('transactions').insert(payload);
+    if(error){msg('formMessage',error.message,true);return;}
+    $('transactionForm').reset();$('date').value=today;msg('formMessage','Transaction saved.');await loadTransactions();
+  });
+  async function start(){
+    if(!cfg.url||!cfg.anonKey){msg('authMessage','App configuration is missing. Please check config.js.',true);return;}
+    if(!window.supabase){msg('authMessage','Could not load the Supabase client. Check your internet connection.',true);return;}
+    client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const {data:{session}}=await client.auth.getSession();
+    if(session){user=session.user;showApp();try{await loadWorkspace();}catch(e){msg('globalMessage',e.message,true);}}
+    client.auth.onAuthStateChange((_event,session)=>{if(!session){user=null;showAuth();}});
+  }
+  start().catch(e=>msg('authMessage',e.message,true));
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
