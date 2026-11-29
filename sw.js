@@ -1,5 +1,5 @@
-const CACHE = 'themah-static-v4';
-const ASSETS = ['./', './index.html', './config.js', './manifest.webmanifest', './family-photo.svg'];
+const CACHE = 'themah-static-v5';
+const ASSETS = ['./', './index.html', './config.js', './manifest.webmanifest'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))));
 self.addEventListener('fetch', event => {
