@@ -69,10 +69,42 @@ table{min-width:560px}
 }
 @media(display-mode:standalone){.top{padding-top:max(10px,env(safe-area-inset-top))}}
 
+
+/* Premium finance dashboard finish */
+:root{color-scheme:light;--ink:#211b43;--muted:#77728d;--line:#e9e5f3;--purple:#6244c5;--blue:#4388e8;--surface:#fff}
+body{color:var(--ink);background:radial-gradient(ellipse at 12% 0%,#f0eaff 0,transparent 38%),radial-gradient(ellipse at 95% 8%,#eaf3ff 0,transparent 34%),#f7f8fc;font-feature-settings:"ss01" on,"cv11" on}
+.top{background:rgba(255,255,255,.92);border-bottom:1px solid #e9e5f3;box-shadow:0 5px 24px rgba(44,32,93,.055)}
+.brand-lockup{gap:12px}.brand-mark{width:46px;height:46px;object-fit:contain;border:0;border-radius:13px;box-shadow:0 4px 12px rgba(66,48,137,.18)}
+.brand{font-size:25px;font-weight:800;letter-spacing:-.9px;color:#2d205f}.brand-slogan{font-size:9px;letter-spacing:1.65px;color:#82799f}
+main{max-width:1240px}
+.panel{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(43,33,90,.055)}
+.auth{padding:28px}
+h1{font-weight:780;letter-spacing:-.7px;color:#241b4d}h2{font-weight:740;letter-spacing:-.25px;color:#2d2458}
+p.muted,.muted{color:var(--muted)}
+.metric{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#f8f6ff 100%);border:1px solid #e9e3fb;border-radius:16px;padding:19px}
+.metric:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#6946cc,#4c91ed)}
+.metric small{font-size:12px;font-weight:650;letter-spacing:.25px;color:#77718f}
+.metric strong{font-size:clamp(21px,2.2vw,28px);font-weight:780;letter-spacing:-.5px;color:#292052}
+.tab{padding:10px 15px;font-size:13px;font-weight:700;border-radius:11px;transition:background .15s,border-color .15s,transform .15s}
+.tab.active{background:linear-gradient(115deg,#6544c8,#4388e8);box-shadow:0 5px 14px rgba(93,66,193,.2)}
+button.primary{background:linear-gradient(115deg,#6544c8,#4388e8);font-weight:720;box-shadow:0 5px 13px rgba(93,66,193,.17);transition:transform .15s,box-shadow .15s}
+button.primary:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(93,66,193,.22)}
+button.secondary{background:#f5f2ff;color:#5139a1;border:1px solid #e7e0fb;font-weight:680}
+input,select,textarea{border:1px solid #e2deed;background:#fff;color:#29234a;border-radius:11px;padding:12px 13px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#9b83e5;box-shadow:0 0 0 3px rgba(111,79,205,.12)}
+label{font-size:12px;font-weight:720;letter-spacing:.15px;color:#625b7d}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.65px;font-weight:750;color:#817b98;background:#faf9fd}
+td{color:#37314f}tr:hover td{background:#fbfaff}
+.badge{font-weight:700;border:1px solid #e7e0fb}
+.notice{border-radius:12px}
+#installBtn{border-radius:10px}
+@media(max-width:760px){.auth{padding:21px}.metric{padding:14px 12px}.metric small{font-size:11px}.panel{border-radius:15px}}
+@media(max-width:420px){.brand-mark{width:39px;height:39px}.brand-lockup{gap:8px}.brand{font-size:21px}.brand-slogan{font-size:8px}}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="brand-lockup"><img class="brand-mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCABIAEgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAUBAgMEBv/EADAQAAEEAQIEBAUDBQAAAAAAAAEAAgMRBBIhEzFBYQUiMlEUUnGBkaHR8SRiseHw/8QAGQEAAwEBAQAAAAAAAAAAAAAAAQIDAAUE/8QAIhEAAgIBBAEFAAAAAAAAAAAAAAECEQMSISIxEwQyQWGB/9oADAMBAAIRAxEAPwDuihc8WKpajFkFXQvussHIc9hIiOnVVg7j7Ji4+R1OsgckLMc4xH7bhWGJvRePwq5ORLFjOLXAPLg1pI5X1S8TZ2FlRudlHIilNEPaNvoQg5JOhlFvcajDb1cfwpbiRkb3+VbiO4hbY69FTW9zHbmzR5I2LRPw8WiyBfvZpRohBA0ts9KUOY97Rd2LBsq3BJcHE1yNV1QMVLdnaRVnmAhXkeQQAOfJCW0ES+GFnGcS5wLbJ6WnMYLnhwFbJZ4fiNa5wl3LgRY9kximbEwMomuvumSNFGXijwyFriLbq8xrkuLHZDNksOlpEe/k3FeyZSvimYWuBF9ljhRRYsZDSASbNoOPKyy9tHVxQWl2zWjqSoMtdAfuuLOmkaWcNxa2z6QN1GG9zoRqcSeVnmUV3RNxpWdwm29JvstAbbZBH1SGbx34WWQNxXSRMdpdJq6jnQTuGQTwtkbdOFrMSiCAfMP4QraaFBCWjHFCdLwfqoO1KG9VZwFtVUPAkUeSHmhXupWUprSe6JWG7NC0nG5A0d7FpdG8xZM0TnXpIe0n5T+xtM8beN7TvRSfxQPZNG+M0RbHfT+QlexWC5NGEoaOI11W88j36r0+Izh4kTA8SBrQNQ5FeR824Lib7rXHn4XlaXNcTsQVFPcfL6Z6bR607IS7US0Ek2QhVo55WN2qNrvcArTnW65sJ2rEhP8AYP8AC5sVj25zvm1EnuCi3Q8PkaVssJuhPRWdKQ8MPUWqTejfqQP1TBU6ewm8U+KknawuLYybY1h59z3XFkmWOPzTPJafQ82nsrY+MQKc5h3Hygpfm47MiU3yY2wGC9R7lZ5EuNDSi5c4sxadTAT1CgAmQdL2Ch0gdI4tBDSdq9kXuD7FeY6jbcPsfY0nExo3daooXP4a7+lI9nlCuujjPsrh5UcWM1jy4ObYI0E9T2XdjysltzL9t20f1QhEBlI8HKcL9LAf1/0jKl4eOH0TpcDSELIws8OkdNkvjkIqZ1uJP/e6lodHBkuHlLGab7k1+6EI5UvKvw9OGT8MxZr0bUfspEo6NOxQhGUI6mTWfIlVjDFmyWteIIw6MusOI6/kIQhRtoDVs//Z" alt="Themah logo"><div class="brand-copy"><div class="brand">Themah<span style="color:#4789f5">.</span></div><div class="brand-slogan">SMART CASHBOOK</div></div></div><div class="row"><small id="userLabel"></small><button id="installBtn" class="secondary" type="button">Install</button><button id="logout" class="secondary hidden">Sign out</button></div></header>
+<header class="top"><div class="brand-lockup"><img class="brand-mark" src="./themah-icon.svg" alt="Themah logo"><div class="brand-copy"><div class="brand">Themah<span style="color:#4789f5">.</span></div><div class="brand-slogan">SMART CASHBOOK</div></div></div><div class="row"><small id="userLabel"></small><button id="installBtn" class="secondary" type="button">Install</button><button id="logout" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="authPanel" class="panel auth"><h1>Welcome to Themah</h1><p class="muted">Sign in to your cashbooks.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary full" style="margin-top:16px">Sign in</button></form><p id="authMessage" class="message muted"></p><p class="muted small">Accounts are invitation-only. Ask a cashbook owner to share a book with your email.</p></section>
 <section id="appPanel" class="hidden">
