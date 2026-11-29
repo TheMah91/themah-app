@@ -72,8 +72,8 @@ async function loadGold(){
  $('goldSummary').textContent='Net recorded gold weight: '+grams.toFixed(3)+' g (purchases and adjustments in less sales and adjustments out).';
 }
 async function loadMembers(){
- const {data,error}=await db.from('cashbook_members').select('user_id,role').eq('cashbook_id',book.id);if(error){say('memberList',error.message,true);return;}
- $('memberList').innerHTML=(data||[]).map(m=>'<div class="row between"><span>'+esc(m.user_id.slice(0,8))+'…</span><span class="badge">'+esc(m.role)+'</span></div>').join('')||'No members listed.';
+ const {data,error}=await db.from('cashbook_members').select('user_id,role,profile:profiles(email,display_name)').eq('cashbook_id',book.id);if(error){say('memberList',error.message,true);return;}
+ $('memberList').innerHTML=(data||[]).map(m=>'<div class="row between"><span>'+esc(m.profile?.display_name||m.profile?.email||m.user_id.slice(0,8))+'</span><span class="badge">'+esc(m.role)+'</span></div>').join('')||'No members listed.';
 }
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();say('authMessage','Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('authMessage',error.message,true);return;}user=data.user;appView();try{await loadBooks();}catch(x){say('globalMessage',x.message,true);}});
 $('logout').addEventListener('click',async()=>{await db.auth.signOut();user=null;authView();});
