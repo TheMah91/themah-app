@@ -88,7 +88,7 @@ async function loadGold(){
 }
 async function runReport(){
  const from=$('reportFrom').value,to=$('reportTo').value,type=$('reportType').value,party=$('reportParty').value,cc=$('reportCC').value;
- let q=db.from('transactions').select('id,transaction_date,transaction_type,amount,category,description,party_id,cost_center_id,parties(name),cost_centers(name)').eq('cashbook_id',book.id).order('transaction_date',{ascending:false});
+ let q=db.from('transactions').select('id,transaction_date,transaction_type,amount,category,description,party_id,cost_center_id,parties!transactions_party_cashbook_fkey(name),cost_centers!transactions_cost_center_book_fkey(name)').eq('cashbook_id',book.id).order('transaction_date',{ascending:false});
  if(from)q=q.gte('transaction_date',from);if(to)q=q.lte('transaction_date',to);if(type)q=q.eq('transaction_type',type);if(party)q=q.eq('party_id',party);if(cc)q=q.eq('cost_center_id',cc);
  const {data,error}=await q;if(error){say('globalMessage',error.message,true);return [];}
  const rows=data||[];let inc=0,exp=0;rows.forEach(x=>{if(x.transaction_type==='income')inc+=Number(x.amount);else exp+=Number(x.amount);});
